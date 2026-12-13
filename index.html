@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concept Comics · GCSE in Panels</title>
-<meta name="claude:search" content="A comic-style learning web app for GCSE students aged 14 to 16. Students read short lessons panel by panel, tap key terms for definitions, switch to simpler wording, answer checkpoint questions and review flashcards. Lessons cover photosynthesis, binary, plate margins and the causes of the First World War, in a bold comic-book look.">
-
-<meta name="description" content="Hard GCSE ideas explained one comic panel at a time: Science, Computer Science, Geography and History for students aged 14–16.">
+<title>Concept Comics · Edexcel GCSE in Panels</title>
+<meta name="claude:search" content="A comic-style learning web app covering Pearson Edexcel GCSE Biology, Chemistry, Physics, Computer Science, Geography and History for students aged 14 to 16. Students pick a subject and topic, read short lessons panel by panel, tap key terms, switch to simpler wording, answer checkpoints and review flashcards. Bold comic-book look.">
+<meta name="description" content="Hard GCSE ideas explained one comic panel at a time. Pearson Edexcel GCSE Biology, Chemistry, Physics, Computer Science, Geography and History for students aged 14–16.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bangers@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
 <style>
-:root{--ink:#1d1b2f;--paper:#fffdf6;--y:#ffd23f;--b:#3a86ff;--p:#ff5d8f;--g:#06d6a0;--o:#ff9f1c;--v:#8338ec;--accent:#3a86ff;--tint:#eaf2ff}
-*{box-sizing:border-box}
+:root{--ink:#1d1b2f;--paper:#fffdf6;--y:#ffd23f;--b:#3a86ff;--p:#ff5d8f;--g:#06d6a0;--accent:#3a86ff;--tint:#eaf2ff}
+*{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper) radial-gradient(#1d1b2f14 1px,transparent 1.3px) 0 0/14px 14px;font-size:17px;line-height:1.5;min-height:100vh}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper) radial-gradient(#1d1b2f14 1px,transparent 1.3px) 0 0/14px 14px;font-size:17px;line-height:1.5;min-height:100vh;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 .bang{font-family:'Bangers','Impact',sans-serif;letter-spacing:.05em;font-weight:400}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink)}
@@ -26,10 +26,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0}
 .logo .mark{width:36px;height:36px;border:3px solid var(--ink);border-radius:9px;background:var(--y);display:grid;place-items:center;font-size:19px;box-shadow:3px 3px 0 var(--ink)}
 .logo .name{font-size:26px;white-space:nowrap}
-.top .ghost{white-space:nowrap}
-@media (max-width:420px){.logo .name{font-size:21px}.logo .mark{width:32px;height:32px;font-size:16px}.top .ghost{font-size:14px;padding:6px 4px}.badge{font-size:11px}}
-.badge{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:1px 8px;background:var(--p);color:#fff}
+.badge{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:1px 8px;background:var(--p);color:#fff;white-space:nowrap}
 .sp{flex:1}
+.ghost{background:none;border:0;font-weight:800;padding:6px 8px;border-radius:8px;white-space:nowrap}
+.ghost:hover{background:#0000000d}
+@media (max-width:440px){.top .badge{display:none}.logo .name{font-size:21px}.logo .mark{width:32px;height:32px;font-size:16px}.top .ghost{font-size:14px;padding:6px 4px}.badge{font-size:11px}}
 
 /* buttons */
 .btn{border:3px solid var(--ink);border-radius:12px;background:#fff;padding:9px 16px;font-weight:800;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
@@ -38,32 +39,56 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.yel{background:var(--y)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.sm{padding:5px 11px;font-size:14px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
-.ghost{background:none;border:0;font-weight:800;padding:6px 8px;border-radius:8px}
-.ghost:hover{background:#0000000d}
 
 /* home */
-.hero{padding:34px 0 10px}
-.hero h1{font-size:clamp(38px,7vw,64px);line-height:1;margin:0 0 12px}
+.hero{padding:30px 0 6px}
+.hero h1{font-size:clamp(36px,7vw,62px);line-height:1;margin:0 0 12px}
 .hero h1 span{background:var(--y);padding:0 8px;border:3px solid var(--ink);display:inline-block;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink)}
-.hero p{max-width:620px;margin:0 0 6px;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
-.chip{border:2px solid var(--ink);border-radius:99px;background:#fff;padding:5px 14px;font-weight:800;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-bottom:34px}
-.card{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
-.card .art{height:120px;display:grid;place-items:center;font-size:58px;border-bottom:3px solid var(--ink);position:relative}
+.hero p{max-width:640px;margin:0 0 6px;font-size:18px}
+.search{display:flex;gap:8px;margin:18px 0 6px;max-width:560px}
+.search input{flex:1;font:inherit;font-size:16px;border:3px solid var(--ink);border-radius:12px;padding:9px 12px;background:#fff}
+.results{margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;margin:18px 0 34px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0}
+.card .art{height:108px;display:grid;place-items:center;font-size:54px;border-bottom:3px solid var(--ink);position:relative}
 .card .art .tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:1px 9px}
-.card .art .done{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:var(--g);border:2px solid var(--ink);border-radius:99px;padding:1px 9px}
-.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:20px;line-height:1.2}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1;width:100%}
+.card h3{margin:0;font-size:22px;line-height:1.2}
 .card .meta{font-size:14px;opacity:.75}
-.card .row{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.bar{height:10px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%}
+h2.sec{font-size:32px;margin:12px 0 12px}
 .how{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:6px 0 34px}
 .how div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px}
 .how b{display:block;font-size:16px}
 .how p{margin:4px 0 0;font-size:15px}
-h2.sec{font-size:32px;margin:12px 0 12px}
 footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacity:.85}
+
+/* subject page */
+.shead{padding:20px 0 8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.shead .big{width:78px;height:78px;border:3px solid var(--ink);border-radius:18px;display:grid;place-items:center;font-size:42px;box-shadow:4px 4px 0 var(--ink);flex:none}
+.shead h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1}
+.shead p{margin:4px 0 0;font-size:15px}
+.papers{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.papers span{font-size:13px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
+.topic{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);margin:18px 0;overflow:hidden}
+.topic .th{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:3px solid var(--ink);background:var(--tint)}
+.topic .th .n{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;background:#fff}
+.topic .th h3{margin:0;font-size:19px;line-height:1.2;flex:1}
+.topic .th small{font-weight:800;font-size:13px;opacity:.75;white-space:nowrap}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px dashed #0002;padding:12px 16px}
+.lrow:last-child{border-bottom:0}
+.lrow:hover:not(:disabled){background:#00000008}
+.lrow .e{font-size:24px;flex:none;width:32px;text-align:center}
+.lrow .t{flex:1;font-weight:700;line-height:1.3}
+.lrow .t small{display:block;font-weight:400;font-size:13.5px;opacity:.75}
+.st{flex:none;font-size:12.5px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:1px 9px;background:#fff;white-space:nowrap}
+.st.done{background:var(--g)}
+.st.go{background:var(--accent);color:#fff}
+.lrow:disabled{cursor:default}
+.lrow:disabled .t,.lrow:disabled .e{opacity:.5}
+.st.soon{border-style:dashed;opacity:.7}
+.note{background:#fffbe6;border:2.5px dashed var(--ink);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:15px}
 
 /* reader */
 .rbar{display:flex;align-items:center;gap:8px;padding:12px 0 8px;flex-wrap:wrap}
@@ -75,11 +100,12 @@ footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacit
 .switch .knob:after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box;transition:left .15s}
 .switch[aria-checked=true] .knob{background:var(--g)}
 .switch[aria-checked=true] .knob:after{left:15px}
-.stage{max-width:680px;margin:0 auto;padding-bottom:110px;animation:pop .25s ease}
+.stage{max-width:700px;margin:0 auto;padding-bottom:110px;animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .panel{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:7px 7px 0 var(--ink);overflow:hidden}
 .cap{background:var(--y);border-bottom:3px solid var(--ink);padding:9px 14px;font-weight:800;font-size:16px}
-.visual{padding:18px 14px;min-height:120px;display:grid;place-items:center;background:var(--tint);border-bottom:3px solid var(--ink)}
+.visual{padding:18px 14px;min-height:110px;display:grid;place-items:center;background:var(--tint);border-bottom:3px solid var(--ink);overflow-x:auto}
+.visual>*{max-width:100%}
 .bubbles{padding:16px 14px;display:flex;flex-direction:column;gap:14px}
 .line{display:flex;gap:10px;align-items:flex-end}
 .line.k{flex-direction:row-reverse}
@@ -88,11 +114,12 @@ footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacit
 .bub{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;max-width:82%;line-height:1.5}
 .line.z .bub{border-bottom-left-radius:4px;background:#fff0f5}
 .line.k .bub{border-bottom-right-radius:4px;background:#eaf2ff}
+.bub code,.mini code,.tip code,.recap code,.check code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#1d1b2f12;border-radius:4px;padding:0 4px}
 .term{font:inherit;background:none;border:0;border-bottom:2.5px dashed var(--b);color:#1747b5;font-weight:800;padding:0;cursor:pointer;line-height:1.2}
 .tip{margin:0 14px 16px;border:2.5px dashed var(--ink);border-radius:12px;padding:10px 12px;background:#fffbe6;font-size:15px}
 
 /* visuals */
-.emoji{font-size:60px;letter-spacing:.15em;text-align:center}
+.emoji{font-size:58px;letter-spacing:.15em;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%}
 .mini{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:center}
 .mini .i{font-size:28px}
@@ -111,8 +138,7 @@ footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacit
 .add{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;line-height:1.45;font-weight:700;display:inline-block;text-align:left;white-space:nowrap}
 .add small{font-size:13px;font-family:'Nunito',sans-serif}
 .add .carry{color:#d6336c}
-.add .res{display:inline-block;padding-right:6px}
-.add .res{border-top:3px solid var(--ink)}
+.add .res{border-top:3px solid var(--ink);display:inline-block;padding-right:6px}
 .add .ovf{color:#fff;background:#d62828;border-radius:3px}
 .tl{list-style:none;margin:0;padding:0;width:100%}
 .tl li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
@@ -121,6 +147,32 @@ footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacit
 .svgv{width:100%;max-width:420px}
 .svgv svg{width:100%;height:auto;display:block}
 .svgv text{font-family:'Nunito',sans-serif;font-weight:700;fill:var(--ink)}
+.codev{width:100%;margin:0;background:#1d1b2f;color:#f4f1ff;border-radius:12px;border:2.5px solid var(--ink);padding:12px 14px;font:14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;text-align:left}
+.codev .hl{background:#ffd23f40;display:inline-block;width:100%}
+.codev .cm{color:#9fe6c7}
+.outv{width:100%;margin:8px 0 0;background:#fff;border:2px dashed var(--ink);border-radius:10px;padding:8px 12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;text-align:left}
+.outv b{font-family:'Nunito',sans-serif;font-size:12px;display:block;opacity:.7}
+.tbl{border-collapse:collapse;background:#fff;font-size:14.5px;margin:0 auto;border:2.5px solid var(--ink)}
+.tbl th,.tbl td{border:1.5px solid var(--ink);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--y);font-weight:800}
+.tbl td.c{text-align:center}
+.arrs{display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}
+.arow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.arow .cells{display:flex;gap:4px}
+.arow .cells span{width:34px;height:34px;border:2px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.arow .cells span.h{background:var(--y)}
+.arow .cells span.o{background:#d3f9e8}
+.arow .cells span.x{opacity:.35}
+.arow .cells span.gap{border:0;background:none;width:10px}
+.arow small{font-size:13px;font-weight:700;max-width:220px;line-height:1.3}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.flow .fs{border:2.5px solid var(--ink);background:#fff;padding:7px 14px;font-weight:800;font-size:14.5px;text-align:center;min-width:150px}
+.flow .start,.flow .end{border-radius:99px;background:#d3f9e8}
+.flow .io{transform:skewX(-14deg);background:#eaf2ff}
+.flow .io>span{display:inline-block;transform:skewX(14deg)}
+.flow .dec{background:#fff3c4;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0;padding:22px 34px;min-width:200px;outline:none;position:relative}
+.flow .ar{font-size:18px;line-height:1.1;font-weight:800}
+.flow .br{font-size:12.5px;font-weight:800;opacity:.8}
 
 /* checkpoint */
 .check{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:7px 7px 0 var(--ink);padding:18px}
@@ -141,7 +193,7 @@ footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacit
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--ink);z-index:15}
-.nav .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;height:72px;max-width:680px}
+.nav .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;height:72px;max-width:700px}
 .count{font-weight:800;font-size:14px}
 
 /* end */
@@ -152,551 +204,50 @@ footer{border-top:3px solid var(--ink);padding:18px 0 30px;font-size:14px;opacit
 .fc{perspective:800px;height:130px;border:0;background:none;padding:0}
 .fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .fc.flip .in{transform:rotateY(180deg)}
-.fc .f,.fc .bk{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--ink);border-radius:14px;display:grid;place-items:center;padding:12px;box-shadow:4px 4px 0 var(--ink)}
-.fc .f{background:#fff;font-weight:800;font-size:17px;text-transform:capitalize}
+.fc .f,.fc .bk{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--ink);border-radius:14px;display:grid;place-items:center;padding:10px;box-shadow:4px 4px 0 var(--ink)}
+.fc .f{background:#fff;font-weight:800;font-size:17px}
 .fc .bk{background:var(--tint);transform:rotateY(180deg);font-size:12.5px;line-height:1.35}
 .endrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 40px}
 
-/* sheet + modal */
+/* sheet */
 .scrim{position:fixed;inset:0;background:#1d1b2f80;z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .scrim[hidden]{display:none}
 .sheet{background:#fff;border:3px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:680px;padding:18px 20px 26px;max-height:85vh;overflow:auto;animation:up .2s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sheet h3{margin:0 0 6px;font-size:24px;text-transform:capitalize}
+.sheet h3{margin:0 0 6px;font-size:24px}
 .sheet h4{margin:16px 0 4px;font-size:16px}
 .sheet ul{margin:4px 0;padding-left:20px}
 .sheet li{margin:3px 0}
 .sheet .x{float:right}
 .ok-list li::marker{content:"✓  ";color:#0a7a55;font-weight:800}
 @media (min-width:700px){.scrim{align-items:center}.sheet{border-bottom:3px solid var(--ink);border-radius:18px}}
-@media (max-width:480px){body{font-size:16px}.emoji{font-size:48px}.bin td{width:30px;height:32px}.bin{border-spacing:3px}.add{font-size:17px}.av{width:40px;height:40px}}
+@media (max-width:480px){body{font-size:16px}.emoji{font-size:46px}.bin td{width:30px;height:32px}.bin{border-spacing:3px}.add{font-size:17px}.av{width:40px;height:40px}.arow .cells span{width:29px;height:29px;font-size:13.5px}.codev{font-size:13px}}
 :focus-visible{outline:3px solid var(--p);outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <button class="logo" onclick="goHome()" aria-label="Concept Comics home"><span class="mark">💥</span><span class="name bang">Concept Comics</span></button>
-  <span class="badge">GCSE</span>
+  <button class="logo" onclick="go('')" aria-label="Concept Comics home"><span class="mark">💥</span><span class="name bang">Concept Comics</span></button>
+  <span class="badge">Edexcel GCSE</span>
   <span class="sp"></span>
   <button class="ghost" onclick="openAbout()">How it works</button>
 </div></header>
 
-<main id="app"></main>
+<main id="app"><div class="wrap" style="padding:40px 16px">Loading lessons…</div></main>
 
 <div id="scrim" class="scrim" hidden onclick="if(event.target===this)closeSheet()">
   <div class="sheet" role="dialog" aria-modal="true" id="sheet"></div>
 </div>
 
-<script>
-/* ---------- characters ---------- */
-var AV = {
-  z: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ff5d8f" stroke="#1d1b2f" stroke-width="2.5"/><circle cx="24" cy="11" r="5.5" fill="#2b1d16"/><path d="M11 33c0-12 6-19 13-19s13 7 13 19z" fill="#2b1d16"/><circle cx="24" cy="27" r="10" fill="#c98b5b" stroke="#1d1b2f" stroke-width="1.5"/><circle cx="20.5" cy="26" r="1.5" fill="#1d1b2f"/><circle cx="27.5" cy="26" r="1.5" fill="#1d1b2f"/><path d="M20.5 30.5q3.5 3 7 0" stroke="#1d1b2f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
-  k: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffd23f" stroke="#1d1b2f" stroke-width="2.5"/><line x1="24" y1="9" x2="24" y2="14" stroke="#1d1b2f" stroke-width="2"/><circle cx="24" cy="8" r="2.6" fill="#ff5d8f" stroke="#1d1b2f" stroke-width="1.5"/><rect x="11" y="14" width="26" height="22" rx="7" fill="#3a86ff" stroke="#1d1b2f" stroke-width="2"/><rect x="15" y="18" width="18" height="11" rx="4" fill="#e8f1ff"/><circle cx="20" cy="23.5" r="2" fill="#1d1b2f"/><circle cx="28" cy="23.5" r="2" fill="#1d1b2f"/><path d="M20 32.5h8" stroke="#e8f1ff" stroke-width="2" stroke-linecap="round"/></svg>'
-};
-var NAMES = {z:'Zara', k:'Kip'};
-
-var SUBJ = {
-  'Science':{c:'#06d6a0',t:'#e3fbf3',i:'🔬'},
-  'Computer Science':{c:'#3a86ff',t:'#eaf2ff',i:'💻'},
-  'Geography':{c:'#ff9f1c',t:'#fff3e0',i:'🌍'},
-  'History':{c:'#8338ec',t:'#f1e8ff',i:'📜'}
-};
-
-/* ---------- diagrams ---------- */
-var MK = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1b2f"/></marker></defs>';
-var SVG = {
-  light: '<svg viewBox="0 0 320 185" role="img" aria-label="Graph: the rate of photosynthesis rises as light intensity increases, then levels off">'+MK+
-    '<line x1="45" y1="150" x2="305" y2="150" stroke="#1d1b2f" stroke-width="2.5" marker-end="url(#ah)"/>'+
-    '<line x1="45" y1="150" x2="45" y2="14" stroke="#1d1b2f" stroke-width="2.5" marker-end="url(#ah)"/>'+
-    '<path d="M45 150 L150 55 Q168 40 195 40 L295 40" fill="none" stroke="#06a77d" stroke-width="4.5" stroke-linecap="round"/>'+
-    '<line x1="180" y1="44" x2="180" y2="150" stroke="#1d1b2f" stroke-dasharray="4 4" stroke-width="1.5"/>'+
-    '<text x="175" y="174" text-anchor="middle" font-size="13">Light intensity</text>'+
-    '<text x="20" y="85" font-size="13" text-anchor="middle" transform="rotate(-90 20 85)">Rate</text>'+
-    '<text x="108" y="128" font-size="12" fill="#06764f">light is limiting</text>'+
-    '<text x="245" y="28" font-size="12" text-anchor="middle" fill="#c2255c">something else is limiting</text></svg>',
-  layers: '<svg viewBox="0 0 330 190" role="img" aria-label="Cross-section of the Earth: crust, mantle, outer core, inner core">'+
-    '<circle cx="95" cy="95" r="84" fill="#ff8a65" stroke="#6d4c41" stroke-width="7"/><circle cx="95" cy="95" r="48" fill="#ffb300"/><circle cx="95" cy="95" r="23" fill="#fff176"/>'+
-    '<g stroke="#1d1b2f" stroke-width="1.5"><line x1="156" y1="34" x2="198" y2="26"/><line x1="148" y1="80" x2="198" y2="72"/><line x1="128" y1="108" x2="198" y2="120"/><line x1="104" y1="100" x2="198" y2="166"/></g>'+
-    '<text x="202" y="30" font-size="13">Crust (thin, solid)</text><text x="202" y="76" font-size="13">Mantle</text><text x="202" y="124" font-size="13">Outer core (liquid)</text><text x="202" y="170" font-size="13">Inner core (solid)</text></svg>',
-  constructive: '<svg viewBox="0 0 320 180" role="img" aria-label="Constructive margin: two plates move apart and magma rises between them">'+MK+
-    '<rect x="0" y="95" width="320" height="85" fill="#ffccbc"/>'+
-    '<path d="M148 180 C150 140 144 110 151 72 L169 72 C176 110 170 140 172 180 Z" fill="#ff5722"/>'+
-    '<rect x="8" y="70" width="138" height="26" fill="#8d6e63" stroke="#1d1b2f" stroke-width="2"/><rect x="174" y="70" width="138" height="26" fill="#8d6e63" stroke="#1d1b2f" stroke-width="2"/>'+
-    '<path d="M146 72 L160 50 L174 72 Z" fill="#ff7043" stroke="#1d1b2f" stroke-width="2"/>'+
-    '<line x1="125" y1="40" x2="40" y2="40" stroke="#1d1b2f" stroke-width="3" marker-end="url(#ah)"/><line x1="195" y1="40" x2="280" y2="40" stroke="#1d1b2f" stroke-width="3" marker-end="url(#ah)"/>'+
-    '<text x="82" y="30" text-anchor="middle" font-size="12">plate moves</text><text x="238" y="30" text-anchor="middle" font-size="12">plate moves</text>'+
-    '<text x="180" y="145" font-size="12">magma rises</text><text x="12" y="170" font-size="12">mantle</text></svg>',
-  destructive: '<svg viewBox="0 0 320 185" role="img" aria-label="Destructive margin: the denser oceanic plate sinks under the continental plate; a volcano forms above">'+MK+
-    '<rect x="0" y="100" width="320" height="85" fill="#ffccbc"/>'+
-    '<polygon points="0,76 176,76 262,172 238,182 164,96 0,96" fill="#5d4037" stroke="#1d1b2f" stroke-width="2"/>'+
-    '<rect x="172" y="60" width="148" height="44" fill="#a1887f" stroke="#1d1b2f" stroke-width="2"/>'+
-    '<path d="M236 150 C226 120 238 95 228 62" stroke="#ff5722" stroke-width="5" fill="none" stroke-dasharray="7 5"/>'+
-    '<polygon points="206,61 228,24 250,61" fill="#6d4c41" stroke="#1d1b2f" stroke-width="2"/><ellipse cx="228" cy="25" rx="6" ry="3" fill="#ff5722"/>'+
-    '<line x1="30" y1="60" x2="120" y2="60" stroke="#1d1b2f" stroke-width="3" marker-end="url(#ah)"/>'+
-    '<text x="8" y="117" font-size="12">oceanic plate (denser)</text><text x="314" y="88" text-anchor="end" font-size="12">continental plate</text>'+
-    '<text x="120" y="160" font-size="12">subduction</text><text x="186" y="118" font-size="16">✸</text></svg>',
-  conservative: '<svg viewBox="0 0 320 180" role="img" aria-label="Conservative margin seen from above: two plates slide past each other along a fault">'+MK+
-    '<rect x="10" y="18" width="300" height="70" fill="#a1887f" stroke="#1d1b2f" stroke-width="2"/><rect x="10" y="92" width="300" height="70" fill="#8d6e63" stroke="#1d1b2f" stroke-width="2"/>'+
-    '<polyline points="10,90 60,85 110,95 160,86 210,94 260,85 310,90" fill="none" stroke="#d62828" stroke-width="3.5"/>'+
-    '<line x1="235" y1="54" x2="95" y2="54" stroke="#1d1b2f" stroke-width="3.5" marker-end="url(#ah)"/><line x1="85" y1="127" x2="225" y2="127" stroke="#1d1b2f" stroke-width="3.5" marker-end="url(#ah)"/>'+
-    '<text x="18" y="36" font-size="12" fill="#fff">Plate A</text><text x="18" y="155" font-size="12" fill="#fff">Plate B</text>'+
-    '<text x="302" y="80" text-anchor="end" font-size="12" fill="#fff">fault</text><text x="160" y="177" text-anchor="middle" font-size="11">view from above</text></svg>'
-};
-
-/* ---------- lessons ---------- */
-var LESSONS = [
-{
-  id:'photosynthesis', subject:'Science', title:'Photosynthesis: Food from Light', emoji:'🌿', mins:8,
-  spec:'GCSE Biology / Combined Science: Bioenergetics',
-  terms:{
-    'photosynthesis':'The process where plants use light energy to turn carbon dioxide and water into glucose and oxygen.',
-    'stomata':'Tiny pores, mostly on the underside of leaves, that let gases diffuse in and out.',
-    'chloroplasts':'Small structures in plant cells where photosynthesis happens.',
-    'chlorophyll':'The green pigment inside chloroplasts that absorbs light.',
-    'endothermic':'A reaction that takes in energy from its surroundings.',
-    'limiting factor':'Whatever is in shortest supply and stops the rate from going any higher.',
-    'enzymes':'Proteins that speed up reactions. Too much heat denatures (damages) them.'
-  },
-  steps:[
-    {k:'p', cap:'On the way to school, Zara stops under a huge oak tree.', vis:{t:'emoji',v:'🌳🤔'}, lines:[
-      {w:'z',t:'This tree weighs tonnes. Where did all that stuff come from? The soil?'},
-      {w:'k',t:'Good guess, but mostly no! Most of a plant’s mass is built from **carbon dioxide** in the air, plus water.', s:'Not the soil! Most of the tree is made from a gas in the air (carbon dioxide) and water.'}]},
-    {k:'p', cap:'Plants make their own food.', vis:{t:'cards',items:[['💨','Carbon dioxide','From the air, enters leaves through [[stomata]]'],['💧','Water','Taken up by the roots'],['☀️','Light','Energy from the Sun'],['🍬','Glucose + oxygen','What the plant makes']]}, lines:[
-      {w:'k',t:'This is called [[photosynthesis]]. “Photo” means light and “synthesis” means making.'},
-      {w:'z',t:'So… making stuff with light. That’s actually a good name.'}]},
-    {k:'p', cap:'The equation to learn', vis:{t:'eq',l:['carbon dioxide','water'],r:['glucose','oxygen'],over:'light',sub:'Symbol version: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (check if your exam board needs it)'}, lines:[
-      {w:'k',t:'Reactants go on the left, products on the right. Light goes over the arrow because it’s energy, not a substance.', s:'What goes in is on the left. What gets made is on the right. Light is written over the arrow.'},
-      {w:'z',t:'So light isn’t a reactant. Got it.'}]},
-    {k:'p', cap:'Zooming in…', vis:{t:'cards',items:[['🍃','Leaf','Wide and flat to catch lots of light'],['🟩','Leaf cell','Packed with chloroplasts'],['🟢','Chloroplast','Contains green chlorophyll']]}, lines:[
-      {w:'z',t:'So where does it actually happen?'},
-      {w:'k',t:'Inside [[chloroplasts]], mostly in leaf cells. The green [[chlorophyll]] in them absorbs the light energy.', s:'In tiny green parts of leaf cells called chloroplasts. The green stuff catches the light.'}]},
-    {k:'p', cap:'Energy check', vis:{t:'emoji',v:'☀️➜🔋'}, lines:[
-      {w:'k',t:'Photosynthesis is [[endothermic]]: energy is transferred from the environment to the chloroplasts by light.', s:'Photosynthesis takes energy in. The energy comes from light.'},
-      {w:'z',t:'Like charging a phone. Energy goes in and gets stored in the glucose.'}]},
-    {k:'c', q:'Which gas does a plant take IN for photosynthesis?', o:[
-      ['Oxygen',0,'Oxygen is a product, so it’s given out. (Plants do use oxygen in respiration, which is a different process.)'],
-      ['Carbon dioxide',1,'Yes! Carbon dioxide diffuses into the leaf through the stomata.'],
-      ['Nitrogen',0,'Nitrogen is in the air, but it isn’t a reactant in photosynthesis.']]},
-    {k:'p', cap:'What does the plant DO with all that glucose?', vis:{t:'cards',items:[['⚡','Respiration','Releases energy for the plant'],['🥔','Starch','Insoluble, so good for storage'],['🧱','Cellulose','Strengthens cell walls'],['🧬','Amino acids','Combined with nitrate ions to make proteins'],['🫒','Fats and oils','Stored, for example in seeds']]}, lines:[
-      {w:'z',t:'So glucose isn’t just “food”. It’s building material too.'},
-      {w:'k',t:'Exactly. That’s how carbon from the air ends up as wood.'}]},
-    {k:'p', cap:'Can a plant photosynthesise faster?', vis:{t:'svg',v:'light'}, lines:[
-      {w:'k',t:'Up to a point. The rate is held back by a [[limiting factor]]: light intensity, carbon dioxide concentration, temperature or the amount of chlorophyll.', s:'Yes, until something runs short. Whatever runs short is called the limiting factor.'},
-      {w:'z',t:'So when the line goes flat, more light isn’t helping. Something else is running short.'}]},
-    {k:'p', cap:'But careful with temperature…', vis:{t:'emoji',v:'🌡️🔥📉'}, lines:[
-      {w:'k',t:'Warmer speeds it up, but too hot and the [[enzymes]] are denatured, so the rate drops quickly.', s:'A bit warmer helps. Too hot damages the enzymes, so it slows right down.'},
-      {w:'z',t:'That’s why greenhouse farmers control heat, light and carbon dioxide.'}]},
-    {k:'c', q:'On a graph of rate against light intensity, the line goes flat. Why?', o:[
-      ['The plant has died',0,'The plant is still photosynthesising. It just isn’t going any faster.'],
-      ['Another factor, like CO₂ or temperature, is now limiting',1,'Correct. Light is no longer the limiting factor; something else is in short supply.'],
-      ['Light stops working at high intensity',0,'Light still provides energy. Adding more doesn’t help because something else is in short supply.']]},
-    {k:'r', points:['carbon dioxide + water → glucose + oxygen, with light over the arrow','It happens in chloroplasts; chlorophyll absorbs the light','It is endothermic: energy is taken in from light','Glucose is used for respiration, starch, cellulose, proteins, and fats and oils','The rate is limited by light, CO₂, temperature or chlorophyll'],
-      tip:'Write that carbon dioxide “diffuses into the leaf through the stomata”. Avoid saying plants “breathe in” CO₂.'}
-  ],
-  design:{
-    objective:'Explain photosynthesis as an endothermic reaction, recall the word equation, and explain how limiting factors affect its rate.',
-    prior:'Plant cell structure (chloroplasts); the idea of reactants and products.',
-    sequence:'Opens with a common misconception (mass comes from soil) to spark curiosity → inputs and outputs before the equation → where it happens → energy → uses of glucose → rate and limiting factors last, because they are the hardest idea and need a graph.',
-    misconceptions:['Plants get most of their mass from the soil','Light is a reactant','A flat line on a rate graph means photosynthesis has stopped'],
-    decisions:['One new idea per panel; the equation gets a panel of its own','The graph appears only after the idea of “running short” has been explained in words','Checkpoint wrong answers are real student mistakes, each with its own explanation']
-  }
-},
-{
-  id:'binary', subject:'Computer Science', title:'Binary: How Computers Count', emoji:'🔢', mins:9,
-  spec:'GCSE Computer Science: Data representation',
-  terms:{
-    'binary':'A number system with only two digits, 0 and 1 (base 2).',
-    'transistors':'Tiny electronic switches inside a processor. Each one is either off or on.',
-    'bit':'A single binary digit: one 0 or one 1. The smallest unit of data.',
-    'byte':'A group of 8 bits.',
-    'denary':'Our everyday number system, with ten digits 0–9 (base 10).',
-    'overflow':'An error that happens when a result is too big to fit in the number of bits available.'
-  },
-  steps:[
-    {k:'p', cap:'Zara is gaming when her laptop freezes.', vis:{t:'emoji',v:'💻❄️'}, lines:[
-      {w:'z',t:'How can a computer do all of this with just 1s and 0s?'},
-      {w:'k',t:'Inside are billions of tiny switches called [[transistors]]. Each one is either off (0) or on (1). A number system with just two digits is called [[binary]].', s:'A computer has billions of tiny switches. Off is 0 and on is 1. That’s binary.'}]},
-    {k:'p', cap:'Units of data', vis:{t:'cards',items:[['1️⃣','Bit','A single 0 or 1'],['🔢','Nibble','4 bits'],['📦','Byte','8 bits'],['🗂️','Kilobyte (kB)','1000 bytes']]}, lines:[
-      {w:'k',t:'A [[bit]] is the smallest unit. Eight bits make a [[byte]].', s:'One 0 or 1 is a bit. Eight bits make a byte.'},
-      {w:'z',t:'Nibble, byte… someone was hungry when they named these.'}],
-      tip:'Some exam boards also accept 1 kilobyte = 1024 bytes. Check which your board uses.'},
-    {k:'p', cap:'Columns that double', vis:{t:'bin',bits:'00000000'}, lines:[
-      {w:'k',t:'In [[denary]], our normal numbers, each column is 10 times bigger: 1, 10, 100. In binary, each column is 2 times bigger.', s:'Normal numbers have columns of 1, 10, 100. Binary columns double each time: 1, 2, 4, 8…'},
-      {w:'z',t:'128, 64, 32, 16, 8, 4, 2, 1. Each one is double the one on its right.'}]},
-    {k:'p', cap:'Binary → denary', vis:{t:'bin',bits:'00001101',sum:1}, lines:[
-      {w:'k',t:'Add up the column values that have a 1 under them.'},
-      {w:'z',t:'8 + 4 + 1… so 00001101 is 13!'}]},
-    {k:'p', cap:'Denary → binary', vis:{t:'bin',bits:'00101101',sum:1}, lines:[
-      {w:'z',t:'Now backwards. How do I write 45?'},
-      {w:'k',t:'Use the biggest column that fits: 32. 45 − 32 = 13. Then 8 fits: 13 − 8 = 5. Then 4: 5 − 4 = 1. Then 1. Put a 1 in every column you used.', s:'Start with the biggest column that fits (32). Take it away. Keep doing that with the next column that fits until you get to 0.'}]},
-    {k:'c', q:'What is 00010110 in denary?', o:[
-      ['22',1,'Yes! 16 + 4 + 2 = 22.'],
-      ['110',0,'That reads the digits as a denary number. In binary the columns are 128, 64, 32, 16, 8, 4, 2, 1.'],
-      ['26',0,'Close! 16 + 8 + 2 is 26, but check which columns hold a 1: it’s 16, 4 and 2.']]},
-    {k:'p', cap:'How big can a byte get?', vis:{t:'cards',items:[['🔢','8 bits','256 different values: 0 to 255'],['🧮','The rule','n bits give 2ⁿ values'],['➕','One more bit','Doubles the number of values']]}, lines:[
-      {w:'z',t:'So 11111111 is the biggest number a byte can hold?'},
-      {w:'k',t:'Yes: 255. That’s 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1.'}]},
-    {k:'p', cap:'Binary addition', vis:{t:'add',carry:'00001110',a:'00000101',b:'00000011',c:'00001000'}, lines:[
-      {w:'k',t:'Four rules: 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.', s:'If a column adds up to 2, write 0 and carry 1. If it adds up to 3, write 1 and carry 1.'},
-      {w:'z',t:'5 + 3 = 8, and 00001000 is 8. It checks out!'}],
-      tip:'Always check your answer by converting all three numbers to denary.'},
-    {k:'p', cap:'Uh oh…', vis:{t:'add',carry:'11111110',a:'11111111',b:'00000001',c:'00000000',ovf:1}, lines:[
-      {w:'k',t:'If the answer needs a 9th bit, it won’t fit in 8 bits. That’s an [[overflow]] error.', s:'If the answer is too big for 8 bits, the extra bit is lost. That’s called overflow.'},
-      {w:'z',t:'So 255 + 1 in 8 bits gives 00000000, and the carried 1 is lost. Sneaky.'}]},
-    {k:'c', q:'What is the largest denary number that can be stored in 8 bits?', o:[
-      ['256',0,'8 bits give 256 different values, but they start at 0, so the largest is 255.'],
-      ['128',0,'128 is the value of the biggest column, but you can add all the other columns too.'],
-      ['255',1,'Correct: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.']]},
-    {k:'r', points:['Computers use binary because transistors are either off (0) or on (1)','8 bits = 1 byte; binary columns are 128, 64, 32, 16, 8, 4, 2, 1','Binary → denary: add the columns that hold a 1','Denary → binary: subtract the biggest column that fits, again and again','A result too big for the bits available causes an overflow error'],
-      tip:'If a question says “8-bit” or “byte”, write all 8 digits, including the leading zeros.'}
-  ],
-  design:{
-    objective:'Convert between 8-bit binary and denary, add two binary numbers, and explain overflow.',
-    prior:'Place value in denary numbers.',
-    sequence:'Why binary exists (switches) → units → place value by comparison with denary → binary to denary (easier direction first) → denary to binary → range → addition → overflow as a consequence of the range.',
-    misconceptions:['Reading a binary number as a denary number','Thinking 8 bits can store 256 as a number','Forgetting the carry when 1 + 1 + 1'],
-    decisions:['The place-value table appears empty first, so students learn the columns before any number','Every worked example is shown in the same table layout to cut down on visual load','The overflow panel reuses the addition layout so only one thing is new']
-  }
-},
-{
-  id:'plates', subject:'Geography', title:'Plate Margins: Why the Ground Shakes', emoji:'🌋', mins:9,
-  spec:'GCSE Geography: Natural hazards / Tectonic hazards',
-  terms:{
-    'tectonic plates':'Huge slabs of the Earth’s crust and upper mantle that slowly move.',
-    'crust':'The thin, solid outer layer of the Earth.',
-    'mantle':'The thick layer under the crust. It is mostly solid rock but can flow very slowly.',
-    'constructive margin':'A plate margin where plates move apart and new crust is made.',
-    'destructive margin':'A plate margin where plates move towards each other and one sinks.',
-    'subduction':'When a denser plate sinks beneath another plate into the mantle.',
-    'conservative margin':'A plate margin where plates slide past each other; no crust is made or destroyed.'
-  },
-  steps:[
-    {k:'p', cap:'Zara is watching a news report about an earthquake.', vis:{t:'emoji',v:'📺🌍🌋'}, lines:[
-      {w:'z',t:'Why do earthquakes and volcanoes keep happening in the same places?'},
-      {w:'k',t:'Because the Earth’s surface is cracked into giant pieces called [[tectonic plates]]. Most earthquakes and volcanoes happen where plates meet.', s:'The Earth’s outer layer is broken into huge pieces. Most earthquakes happen where the pieces meet.'}]},
-    {k:'p', cap:'Inside the Earth', vis:{t:'svg',v:'layers'}, lines:[
-      {w:'k',t:'The [[crust]] is the thin outer layer. Under it is the [[mantle]], then the outer core and the inner core.'},
-      {w:'z',t:'Compared with the whole Earth, the crust is thinner than the skin on an apple!'}]},
-    {k:'p', cap:'Two kinds of plate', vis:{t:'cards',items:[['🌊','Oceanic plate','Thinner (about 5–10 km) and denser'],['🏔️','Continental plate','Thicker (about 30–70 km) and less dense']]}, lines:[
-      {w:'k',t:'Remember this difference. It explains what happens when plates push together.'},
-      {w:'z',t:'Denser one sinks. Noted.'}]},
-    {k:'p', cap:'Why do plates move?', vis:{t:'cards',items:[['⬇️','Slab pull','The heavy, sinking edge of a plate pulls the rest along'],['⬆️','Ridge push','New crust at ridges sits higher, so plates slide away from them'],['♨️','Mantle convection','Heat from the core sets up slow currents in the mantle']]}, lines:[
-      {w:'k',t:'Plates move a few centimetres a year, about as fast as your fingernails grow.', s:'Plates move very slowly, about as fast as your nails grow.'},
-      {w:'z',t:'Slow, but over millions of years that’s a whole ocean.'}],
-      tip:'Check which explanation your exam board expects. Many textbooks now say slab pull is the main force.'},
-    {k:'p', cap:'Margin 1: Constructive', vis:{t:'svg',v:'constructive'}, lines:[
-      {w:'k',t:'At a [[constructive margin]], plates move apart. Magma rises to fill the gap and forms new crust.', s:'Plates pull apart. Melted rock comes up and makes new crust.'},
-      {w:'z',t:'So you get volcanoes, but gentler ones, like in Iceland on the Mid-Atlantic Ridge.'}]},
-    {k:'p', cap:'Margin 2: Destructive', vis:{t:'svg',v:'destructive'}, lines:[
-      {w:'k',t:'At a [[destructive margin]], the denser oceanic plate sinks under the continental plate. This is called [[subduction]].'},
-      {w:'z',t:'Then what happens to the sinking plate?'},
-      {w:'k',t:'It melts as it goes down. Friction causes earthquakes, and rising magma forms explosive volcanoes, like the Andes, where the Nazca plate sinks under the South American plate.', s:'The rubbing plates cause earthquakes. Melted rock rises and makes dangerous volcanoes.'}]},
-    {k:'c', q:'At a destructive margin, which plate sinks?', o:[
-      ['The continental plate',0,'Continental crust is less dense, so it stays on top.'],
-      ['The oceanic plate',1,'Yes. It is denser, so it is subducted under the continental plate.'],
-      ['Both plates sink',0,'Only one plate is subducted: the denser oceanic one.']]},
-    {k:'p', cap:'Margin 3: Conservative', vis:{t:'svg',v:'conservative'}, lines:[
-      {w:'k',t:'At a [[conservative margin]], plates slide past each other. They get stuck, pressure builds, then they suddenly slip. That’s an earthquake.', s:'Plates slide past each other. They get stuck, then jerk free. That causes an earthquake.'},
-      {w:'z',t:'Like the San Andreas Fault in California!'},
-      {w:'k',t:'Exactly. But no crust is made or destroyed, so there’s no magma and no volcanoes.'}]},
-    {k:'c', q:'Why are there no volcanoes at conservative margins?', o:[
-      ['No crust is made or destroyed, so no magma rises',1,'Correct. Without magma there can be no volcanoes.'],
-      ['The rocks there are too cold',0,'Temperature isn’t the reason. The key is that no magma is produced.'],
-      ['Earthquakes stop the magma',0,'Earthquakes don’t block magma. There simply isn’t any magma at this kind of margin.']]},
-    {k:'r', points:['The crust is split into oceanic (denser) and continental (less dense) plates','Constructive: plates move apart → gentle volcanoes, small earthquakes (Mid-Atlantic Ridge)','Destructive: oceanic plate subducts → explosive volcanoes, strong earthquakes (Andes)','Conservative: plates slide past → earthquakes, no volcanoes (San Andreas Fault)','Collision margins (two continental plates) push up fold mountains, like the Himalayas'],
-      tip:'For top marks, name a real place and the plates involved, e.g. “the Nazca plate subducts under the South American plate”.'}
-  ],
-  design:{
-    objective:'Describe the three main types of plate margin, explain the processes at each, and name an example of each.',
-    prior:'Basic idea of earthquakes and volcanoes from KS3.',
-    sequence:'A real-world question (why the same places?) → structure of the Earth → oceanic vs continental density, which is needed to understand subduction → why plates move → the three margins in order of complexity, each with the same diagram style.',
-    misconceptions:['The mantle is a liquid ocean of lava','The continental plate sinks at destructive margins','Every plate margin has volcanoes'],
-    decisions:['Density is taught before margins so the destructive margin needs no new idea','All three margin diagrams share colours and scale so students compare them easily','The exam tip pushes students to use named plates and places']
-  }
-},
-{
-  id:'ww1', subject:'History', title:'Why Did the First World War Start?', emoji:'📜', mins:10,
-  spec:'GCSE History: e.g. Conflict and tension 1894–1918',
-  terms:{
-    'militarism':'Building up armed forces and believing force is a good way to solve problems.',
-    'arms race':'When rival countries compete to build more and better weapons.',
-    'alliances':'Agreements between countries to support or defend each other.',
-    'imperialism':'Building and expanding an empire by controlling other lands.',
-    'nationalism':'Strong pride in your nation, sometimes including the wish for your people to have their own country.',
-    'mobilises':'Gets its army ready for war: calls up soldiers and moves them into position.',
-    'neutral':'Not taking sides in a war.'
-  },
-  steps:[
-    {k:'p', cap:'History homework: “Explain why the First World War started.”', vis:{t:'emoji',v:'📜🤯'}, lines:[
-      {w:'z',t:'How did one assassination start a WORLD war? It makes no sense.'},
-      {w:'k',t:'It makes sense once you see the fuel that was already lying around. Historians often group the long-term causes as M.A.I.N.', s:'A lot of tension had built up first. The shooting was just the spark.'}]},
-    {k:'p', cap:'The fuel: M.A.I.N.', vis:{t:'cards',items:[['⚔️','Militarism','Building up armies and weapons'],['🤝','Alliances','Promises to support each other'],['🗺️','Imperialism','Competing for empires'],['🚩','Nationalism','Strong pride in your own nation']]}, lines:[
-      {w:'z',t:'So Europe was like a room full of gas. It just needed one match.'},
-      {w:'k',t:'Good image. Let’s look at each one.'}]},
-    {k:'p', cap:'M is for Militarism', vis:{t:'cards',items:[['🚢','Naval race','Britain launched HMS Dreadnought in 1906; Germany raced to build its own'],['🪖','War plans','Countries planned for war, such as Germany’s Schlieffen Plan']]}, lines:[
-      {w:'k',t:'[[Militarism]] made leaders readier to use force, and the naval [[arms race]] made Britain and Germany deeply suspicious of each other.', s:'Countries built lots of weapons and warships. This made them scared of each other.'},
-      {w:'z',t:'If everyone is armed and nervous, it’s easier for a fight to start.'}]},
-    {k:'p', cap:'A is for Alliances', vis:{t:'cards',items:[['🟥','Triple Alliance','Germany, Austria-Hungary, Italy'],['🟦','Triple Entente','Britain, France, Russia']]}, lines:[
-      {w:'k',t:'[[Alliances]] meant that a quarrel between two countries could drag in their friends.', s:'Countries promised to help each other, so one fight could pull in many countries.'},
-      {w:'z',t:'Like a playground fight where everyone’s mates join in.'},
-      {w:'k',t:'Yes, though the Entente was looser: friendly agreements, not a firm promise to fight.'}]},
-    {k:'c', q:'Which country was NOT part of the Triple Entente?', o:[
-      ['Russia',0,'Russia was in the Entente, with Britain and France.'],
-      ['Germany',1,'Correct. Germany was in the Triple Alliance with Austria-Hungary and Italy.'],
-      ['France',0,'France was in the Entente, with Britain and Russia.']]},
-    {k:'p', cap:'I is for Imperialism', vis:{t:'cards',items:[['🗺️','Rival empires','Britain and France had huge empires; Germany wanted more colonies'],['⚡','Moroccan Crises','In 1905 and 1911 Germany challenged France over Morocco, and Britain backed France']]}, lines:[
-      {w:'k',t:'[[Imperialism]] turned the great powers into rivals all around the world.', s:'Countries competed to rule more land around the world, which made them rivals.'},
-      {w:'z',t:'And the Moroccan Crises pushed Britain and France closer together. Against Germany.'}]},
-    {k:'p', cap:'N is for Nationalism', vis:{t:'cards',items:[['🗣️','Serbia','Wanted to unite Slav peoples, including those ruled by Austria-Hungary'],['🏰','Bosnia, 1908','Austria-Hungary took over Bosnia, angering Serbia'],['🛡️','Russia','Saw itself as the protector of Slav peoples']]}, lines:[
-      {w:'k',t:'[[Nationalism]] made the Balkans a “powder keg”, especially between Serbia and Austria-Hungary.', s:'Serbia wanted Slav people to be together in one country. Austria-Hungary saw that as a threat.'},
-      {w:'z',t:'So Austria-Hungary saw Serbia as a threat, and Russia was ready to back Serbia.'}]},
-    {k:'p', cap:'The spark: Sarajevo, 28 June 1914', vis:{t:'tl',items:[['28 June 1914','Archduke Franz Ferdinand, heir to the throne of Austria-Hungary, visits Sarajevo in Bosnia'],['Same day','He and his wife Sophie are shot dead by Gavrilo Princip, a Bosnian Serb linked to the Black Hand group']]}, lines:[
-      {w:'z',t:'So that was the match.'},
-      {w:'k',t:'Yes. Austria-Hungary blamed Serbia and saw a chance to crush it.'}]},
-    {k:'p', cap:'Then the dominoes fell', vis:{t:'tl',items:[['28 July','Austria-Hungary declares war on Serbia'],['30 July','Russia mobilises its army to support Serbia'],['1 Aug','Germany declares war on Russia'],['3 Aug','Germany declares war on France'],['4 Aug','Germany invades neutral Belgium; Britain declares war on Germany']]}, lines:[
-      {w:'k',t:'Alliances and war plans turned a local crisis into a European war in about a week.', s:'Because of the alliances, one war quickly became a big war.'},
-      {w:'z',t:'Wait, why did Britain join?'},
-      {w:'k',t:'A treaty of 1839 promised to protect Belgium, which was [[neutral]]. The Schlieffen Plan sent German troops through Belgium to attack France.'}]},
-    {k:'c', q:'Why did Britain declare war on Germany on 4 August 1914?', o:[
-      ['Britain was in the Triple Alliance',0,'Britain was in the Triple Entente. The Triple Alliance was Germany, Austria-Hungary and Italy.'],
-      ['Franz Ferdinand was British',0,'He was the heir to the throne of Austria-Hungary.'],
-      ['Germany invaded neutral Belgium',1,'Correct. Britain had promised in 1839 to protect Belgian neutrality.']]},
-    {k:'r', points:['Long-term causes: Militarism, Alliances, Imperialism, Nationalism (M.A.I.N.)','The naval race made Britain and Germany rivals','The Balkans were tense: Serbian nationalism vs Austria-Hungary','Trigger: assassination of Franz Ferdinand, Sarajevo, 28 June 1914','Alliances and the Schlieffen Plan spread the war; Belgium brought Britain in'],
-      tip:'In “how far” or “which was more important” questions, explain how causes link (e.g. alliances turned a local crisis into a wider war) and finish with a clear judgement.'}
-  ],
-  design:{
-    objective:'Explain the long-term causes (M.A.I.N.) and the short-term trigger of the First World War, and how they link together.',
-    prior:'Rough map of Europe; the idea of an empire.',
-    sequence:'Starts with the puzzle students actually feel (“one shooting?”) → a memorable framework (M.A.I.N.) → one cause per panel → the trigger → the chain of events, so students see the causes working together.',
-    misconceptions:['The assassination alone caused the war','Britain was in the Triple Alliance','Alliances forced every country to fight automatically'],
-    decisions:['A metaphor (fuel and a match) is set up early and reused','The timeline panel gives dates only where they help explain the chain','The final tip moves students from recall towards linking causes and making judgements']
-  }
-}
-];
-
-var CHECKLIST = [
-  ['Will a 15-year-old understand this?','Plain words first; key terms are tappable; the Simpler switch rewrites hard lines.'],
-  ['Are concepts introduced in the right order?','Each lesson moves from a real question → concrete idea → the abstract rule → the hardest idea last.'],
-  ['Is there too much on one page?','One idea per panel: a caption, one visual and two or three speech bubbles.'],
-  ['Does the illustration really help?','Visuals show structure (equations, place-value tables, cross-sections), not decoration.'],
-  ['Could it be simpler?','Checkpoints show where students go wrong, and every wrong answer explains the mistake.']
-];
-
-/* ---------- state ---------- */
-var S = {view:'home', filter:'All', L:null, i:0, simple:false, ans:{}};
-var P = load();
-function load(){ try{ return JSON.parse(localStorage.getItem('cc-progress')||'{}') }catch(e){ return {} } }
-function save(){ try{ localStorage.setItem('cc-progress', JSON.stringify(P)) }catch(e){} }
-try{ S.simple = localStorage.getItem('cc-simple')==='1' }catch(e){}
-
-var app = document.getElementById('app');
-
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
-function mk(s){
-  return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,function(m,a,b){
-    var k=(b||a).toLowerCase(); return '<button class="term" data-k="'+k+'" onclick="showTerm(this.dataset.k)">'+a+'</button>';
-  });
-}
-function plain(s){ return s.replace(/\*\*/g,'').replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g,'$1') }
-function setTheme(subj){
-  var m = SUBJ[subj]; var r=document.documentElement.style;
-  r.setProperty('--accent', m? m.c : '#3a86ff'); r.setProperty('--tint', m? m.t : '#eaf2ff');
-}
-
-/* ---------- home ---------- */
-function goHome(){ stopSpeech(); S.view='home'; setTheme(null); render(); window.scrollTo(0,0) }
-function home(){
-  var subs = ['All'].concat(Object.keys(SUBJ));
-  var h = '<div class="wrap"><section class="hero"><h1 class="bang">Hard GCSE ideas, <span>one panel at a time</span></h1>'+
-    '<p>Short comic lessons for ages 14–16. Read a panel, tap any word you don’t know, flip on <b>Simpler</b> if it feels heavy, and check yourself as you go.</p></section>'+
-    '<div class="chips" role="group" aria-label="Filter by subject">'+
-    subs.map(function(s){ return '<button class="chip" aria-pressed="'+(S.filter===s)+'" onclick="S.filter=\''+s+'\';render()">'+(SUBJ[s]?SUBJ[s].i+' ':'')+s+'</button>' }).join('')+
-    '</div><div class="grid">';
-  LESSONS.forEach(function(L){
-    if(S.filter!=='All' && L.subject!==S.filter) return;
-    var m=SUBJ[L.subject], p=P[L.id]||{}, n=L.steps.length;
-    var label = p.done? 'Read again' : (p.i>0? 'Continue ('+(p.i+1)+'/'+n+')' : 'Start');
-    h += '<article class="card"><div class="art" style="background:'+m.t+'"><span class="tag" style="background:'+m.c+';color:#fff">'+L.subject+'</span>'+
-      (p.done? '<span class="done">✓ '+p.best+'/'+countChecks(L)+'</span>':'')+L.emoji+'</div>'+
-      '<div class="body"><h3>'+L.title+'</h3><div class="meta">'+L.spec+' · ~'+L.mins+' min</div>'+
-      '<div class="row"><button class="btn pri sm" style="background:'+m.c+'" onclick="openLesson(\''+L.id+'\')">'+label+'</button>'+
-      '<button class="btn sm" onclick="openDesign(\''+L.id+'\')">🛠 Design notes</button></div></div></article>';
-  });
-  h += '</div><h2 class="sec bang">How the comics are built</h2><div class="how">'+
-    '<div><b>🧩 One idea per panel</b><p>No walls of text. Each panel teaches a single step, in a sensible order.</p></div>'+
-    '<div><b>🪄 Simpler switch</b><p>Hard sentences have an easier version, one tap away.</p></div>'+
-    '<div><b>✅ Checkpoints</b><p>Every wrong answer explains the mistake behind it, not just “wrong”.</p></div>'+
-    '<div><b>🔤 Tap-to-define</b><p>Underlined key terms open a short, exam-ready definition.</p></div>'+
-    '<div><b>🔊 Read aloud</b><p>Any panel can be read out, which helps weaker readers.</p></div>'+
-    '<div><b>🃏 Flashcards</b><p>Each lesson ends with key-term cards for quick recall.</p></div>'+
-    '</div></div><footer><div class="wrap">Concept Comics · designed and built by Nida Kashif · Content checked against common GCSE specifications; always confirm details with your own exam board.</div></footer>';
-  app.innerHTML = h;
-}
-function countChecks(L){ return L.steps.filter(function(s){return s.k==='c'}).length }
-
-/* ---------- reader ---------- */
-function openLesson(id){
-  var L = LESSONS.filter(function(x){return x.id===id})[0];
-  S.L=L; S.view='lesson'; S.ans={};
-  var p=P[id]||{}; S.i = (p.i && !p.done && p.i<L.steps.length)? p.i : 0;
-  setTheme(L.subject); render(); window.scrollTo(0,0);
-}
-function reader(){
-  var L=S.L, n=L.steps.length, st=L.steps[S.i];
-  var h = '<div class="wrap"><div class="rbar"><button class="ghost" onclick="goHome()" aria-label="Back to lessons">← Lessons</button>'+
-    '<div class="title">'+L.emoji+' '+L.title+'</div>'+
-    '<button class="switch" role="switch" aria-checked="'+S.simple+'" onclick="toggleSimple()"><span class="knob"></span>Simpler</button>'+
-    '<button class="ghost" onclick="openDesign(\''+L.id+'\')" title="Design notes">🛠</button></div>'+
-    '<div class="prog" aria-hidden="true"><i style="width:'+((S.i+1)/n*100)+'%"></i></div>'+
-    '<div class="stage" id="stage">';
-  if(st.k==='p') h += panelHTML(st);
-  else if(st.k==='c') h += checkHTML(st);
-  else h += recapHTML(st);
-  h += '</div></div><nav class="nav"><div class="wrap">'+
-    '<button class="btn" onclick="prev()" '+(S.i===0?'disabled':'')+'>← Back</button>'+
-    '<button class="btn yel sm" onclick="speak()" id="spk">🔊 Read</button>'+
-    '<span class="count">'+(S.i+1)+' / '+n+'</span>'+
-    '<button class="btn pri" id="nextBtn" onclick="next()" '+(canNext()?'':'disabled')+'>'+(S.i===n-1?'Finish 🎉':'Next →')+'</button>'+
-    '</div></nav>';
-  app.innerHTML = h;
-}
-function canNext(){ var st=S.L.steps[S.i]; if(st.k!=='c') return true; var a=S.ans[S.i]; return !!(a && a.solved) }
-function txt(line){ return (S.simple && line.s)? line.s : line.t }
-function panelHTML(st){
-  var h='<div class="panel"><div class="cap">'+mk(st.cap)+'</div><div class="visual">'+visHTML(st.vis)+'</div><div class="bubbles">';
-  st.lines.forEach(function(l){
-    h+='<div class="line '+l.w+'"><div><div class="av">'+AV[l.w]+'</div><div class="who">'+NAMES[l.w]+'</div></div><div class="bub">'+mk(txt(l))+'</div></div>';
-  });
-  h+='</div>'+(st.tip?'<div class="tip">💡 <b>Exam tip:</b> '+mk(st.tip)+'</div>':'')+'</div>';
-  return h;
-}
-function visHTML(v){
-  if(!v) return '';
-  if(v.t==='emoji') return '<div class="emoji" aria-hidden="true">'+v.v+'</div>';
-  if(v.t==='cards') return '<div class="cards">'+v.items.map(function(c){return '<div class="mini"><div class="i" aria-hidden="true">'+c[0]+'</div><b>'+c[1]+'</b><span>'+mk(c[2])+'</span></div>'}).join('')+'</div>';
-  if(v.t==='eq') return '<div><div class="eq">'+v.l.map(function(x){return '<span class="c">'+x+'</span>'}).join('<span>+</span>')+
-    '<span class="arr"><span>'+v.over+'</span><b>→</b></span>'+v.r.map(function(x){return '<span class="c">'+x+'</span>'}).join('<span>+</span>')+'</div>'+
-    (v.sub?'<div class="eqsub">'+v.sub+'</div>':'')+'</div>';
-  if(v.t==='bin'){
-    var cols=[128,64,32,16,8,4,2,1], bits=v.bits.split(''), used=[];
-    var h='<div><table class="bin" aria-label="Binary place values"><tr>'+cols.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr><tr>'+
-      bits.map(function(b,i){ if(b==='1') used.push(cols[i]); return '<td class="'+(b==='1'?'on':'')+'">'+b+'</td>'}).join('')+'</tr></table>';
-    if(v.sum){ var t=used.reduce(function(a,b){return a+b},0); h+='<div class="binsum">'+used.join(' + ')+' = '+t+'</div>' }
-    return h+'</div>';
-  }
-  if(v.t==='add'){
-    function d(x,a,b){ return (parseInt(x,2)) }
-    return '<div class="add" aria-label="Binary addition"><div class="carry">&nbsp;&nbsp;'+v.carry.split('').map(function(c){return c==='1'?'1':'&nbsp;'}).join('')+' <small>← carries</small></div>'+
-      '<div>&nbsp;&nbsp;'+v.a+' <small>('+d(v.a)+')</small></div><div>+&nbsp;'+v.b+' <small>('+d(v.b)+')</small></div>'+
-      '<div class="res">'+(v.ovf?'<span class="ovf">1</span>':'&nbsp;')+'&nbsp;'+v.c+' <small>'+(v.ovf?'(overflow!)':'('+d(v.c)+')')+'</small></div></div>';
-  }
-  if(v.t==='tl') return '<ul class="tl">'+v.items.map(function(x){return '<li><span class="d">'+x[0]+'</span><span class="t">'+mk(x[1])+'</span></li>'}).join('')+'</ul>';
-  if(v.t==='svg') return '<div class="svgv">'+SVG[v.v]+'</div>';
-  return '';
-}
-function checkHTML(st){
-  var a=S.ans[S.i]||{picked:[]};
-  var h='<div class="check"><span class="lbl">Checkpoint</span><h3>'+st.q+'</h3>';
-  st.o.forEach(function(o,j){
-    var picked=a.picked.indexOf(j)>-1, cls=picked?(o[1]?'right':'wrong'):'';
-    h+='<button class="opt '+cls+'" onclick="pick('+j+')" '+(a.solved||picked?'disabled':'')+'>'+o[0]+'</button>';
-  });
-  h+='<div aria-live="polite">';
-  if(a.picked.length){ var last=st.o[a.picked[a.picked.length-1]]; h+='<div class="fb '+(last[1]?'ok':'no')+'">'+(last[1]?'✅ ':'❌ ')+last[2]+(last[1]?'':' Try again.')+'</div>' }
-  return h+'</div></div>';
-}
-function pick(j){
-  var st=S.L.steps[S.i], a=S.ans[S.i]||(S.ans[S.i]={picked:[]});
-  a.picked.push(j); if(st.o[j][1]){ a.solved=true; if(a.picked.length===1) a.first=true }
-  render();
-}
-function recapHTML(st){
-  return '<div class="panel recap"><div class="cap">📌 Remember this</div><div style="padding:14px 16px"><ul>'+
-    st.points.map(function(p){return '<li>'+mk(p)+'</li>'}).join('')+'</ul></div>'+
-    '<div class="tip">💡 <b>Exam tip:</b> '+mk(st.tip)+'</div></div>';
-}
-function next(){
-  if(!canNext()) return; stopSpeech();
-  if(S.i===S.L.steps.length-1){ finish(); return }
-  S.i++; P[S.L.id]=Object.assign({},P[S.L.id],{i:S.i}); save(); render(); window.scrollTo(0,0);
-}
-function prev(){ if(S.i>0){ stopSpeech(); S.i--; render(); window.scrollTo(0,0) } }
-function toggleSimple(){ S.simple=!S.simple; try{localStorage.setItem('cc-simple',S.simple?'1':'0')}catch(e){} render() }
-
-/* ---------- end ---------- */
-function finish(){
-  var L=S.L, total=countChecks(L), score=0;
-  L.steps.forEach(function(s,i){ if(s.k==='c' && S.ans[i] && S.ans[i].first) score++ });
-  var old=P[L.id]||{}; P[L.id]={done:true,i:0,best:Math.max(score,old.best||0)}; save();
-  S.view='end'; S.score=score; S.total=total; render(); window.scrollTo(0,0);
-}
-function end(){
-  var L=S.L, idx=LESSONS.indexOf(L), nx=LESSONS[idx+1];
-  var msg = S.score===S.total? 'Perfect! Every checkpoint right first time.' : (S.score>=S.total-1? 'Nice work! Have another look at the one you missed.' : 'Good effort. Read it once more and the ideas will stick.');
-  var h='<div class="wrap"><div class="endbox"><div style="font-size:60px">🎉</div><h1 class="bang">Lesson complete!</h1>'+
-    '<div class="score">'+S.score+' / '+S.total+' first try</div><p>'+msg+'</p></div>'+
-    '<h2 class="sec bang">Flashcards: tap to flip</h2><div class="flash">';
-  Object.keys(L.terms).forEach(function(k){
-    h+='<button class="fc" onclick="this.classList.toggle(\'flip\')"><div class="in"><div class="f">'+k+'</div><div class="bk">'+L.terms[k]+'</div></div></button>';
-  });
-  h+='</div><div class="endrow"><button class="btn" onclick="openLesson(\''+L.id+'\')">↺ Read again</button>'+
-    '<button class="btn" onclick="goHome()">All lessons</button>'+
-    (nx?'<button class="btn pri" onclick="openLesson(\''+nx.id+'\')">Next: '+nx.title+' →</button>':'')+'</div></div>';
-  app.innerHTML=h;
-}
-
-/* ---------- sheets ---------- */
-function openSheet(html){ var sc=document.getElementById('scrim'); document.getElementById('sheet').innerHTML=html; sc.hidden=false; var b=sc.querySelector('.x'); if(b) b.focus() }
-function closeSheet(){ document.getElementById('scrim').hidden=true }
-function showTerm(k){
-  var d=(S.L && S.L.terms[k]) || findTerm(k) || 'Definition coming soon.';
-  openSheet('<button class="btn sm x" onclick="closeSheet()">Close</button><h3 class="bang">'+esc(k)+'</h3><p style="font-size:18px">'+esc(d)+'</p>');
-}
-function findTerm(k){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i].terms[k]) return LESSONS[i].terms[k] } }
-function openDesign(id){
-  var L=LESSONS.filter(function(x){return x.id===id})[0], d=L.design;
-  openSheet('<button class="btn sm x" onclick="closeSheet()">Close</button><h3 class="bang">🛠 Design notes</h3><p><b>'+L.title+'</b><br><small>'+L.spec+'</small></p>'+
-    '<h4>Learning objective</h4><p>'+d.objective+'</p><h4>Prior knowledge assumed</h4><p>'+d.prior+'</p>'+
-    '<h4>Why this order?</h4><p>'+d.sequence+'</p><h4>Misconceptions targeted</h4><ul>'+d.misconceptions.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-    '<h4>Design decisions</h4><ul>'+d.decisions.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
-    '<h4>Quality review checklist</h4><ul class="ok-list">'+CHECKLIST.map(function(c){return '<li><b>'+c[0]+'</b> '+c[1]+'</li>'}).join('')+'</ul>');
-}
-function openAbout(){
-  openSheet('<button class="btn sm x" onclick="closeSheet()">Close</button><h3 class="bang">How it works</h3>'+
-    '<p>Each lesson is a short comic. <b>Zara</b> asks the questions real students ask; <b>Kip</b> the robot explains.</p>'+
-    '<ul><li>Use <b>Next</b> / <b>Back</b>, swipe, or the ← → keys.</li><li>Tap <span style="border-bottom:2px dashed #3a86ff;font-weight:800">underlined words</span> for a definition.</li>'+
-    '<li>Turn on <b>Simpler</b> for easier wording.</li><li>Press <b>🔊 Read</b> to hear the panel aloud.</li><li>Answer each checkpoint to move on. Your progress is saved on this device.</li></ul>'+
-    '<h4>Quality checklist used for every panel</h4><ul class="ok-list">'+CHECKLIST.map(function(c){return '<li><b>'+c[0]+'</b> '+c[1]+'</li>'}).join('')+'</ul>');
-}
-
-/* ---------- read aloud ---------- */
-function stopSpeech(){ try{ window.speechSynthesis && speechSynthesis.cancel() }catch(e){} }
-function speak(){
-  if(!('speechSynthesis' in window)){ alertSoft('Read aloud isn’t supported in this browser.'); return }
-  if(speechSynthesis.speaking){ stopSpeech(); return }
-  var st=S.L.steps[S.i], parts=[];
-  if(st.k==='p'){ parts.push(plain(st.cap)); st.lines.forEach(function(l){ parts.push(NAMES[l.w]+' says: '+plain(txt(l))) }); if(st.tip) parts.push('Exam tip: '+plain(st.tip)) }
-  else if(st.k==='c'){ parts.push(st.q); st.o.forEach(function(o,i){ parts.push('Option '+(i+1)+': '+o[0]) }) }
-  else { parts.push('Remember this.'); st.points.forEach(function(p){parts.push(plain(p))}); parts.push('Exam tip: '+plain(st.tip)) }
-  var u=new SpeechSynthesisUtterance(parts.join('. ')); u.lang='en-GB'; u.rate=0.95; speechSynthesis.speak(u);
-}
-function alertSoft(m){ openSheet('<button class="btn sm x" onclick="closeSheet()">Close</button><p>'+m+'</p>') }
-
-/* ---------- input ---------- */
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape') closeSheet();
-  if(S.view!=='lesson' || !document.getElementById('scrim').hidden) return;
-  if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev();
-});
-var tx=null, ty=null;
-app.addEventListener('touchstart',function(e){ if(S.view==='lesson'){ tx=e.touches[0].clientX; ty=e.touches[0].clientY } },{passive:true});
-app.addEventListener('touchend',function(e){
-  if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
-  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ dx<0? next() : prev() }
-});
-
-function render(){ if(S.view==='home') home(); else if(S.view==='lesson') reader(); else end() }
-render();
-</script>
+<!-- Data: syllabus map first, then one file per subject -->
+<script src="data/core.js"></script>
+<script src="data/syllabus.js"></script>
+<script src="data/computer-science-1.js"></script>
+<script src="data/computer-science-2.js"></script>
+<script src="data/computer-science-3.js"></script>
+<script src="data/biology.js"></script>
+<script src="data/geography.js"></script>
+<script src="data/history.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
