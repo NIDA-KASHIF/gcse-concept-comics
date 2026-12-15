@@ -141,7 +141,7 @@ function visHTML(v){
       '<div>&nbsp;&nbsp;'+v.a+' <small>('+d(v.a)+')</small></div><div>+&nbsp;'+v.b+' <small>('+d(v.b)+')</small></div>'+
       '<div class="res">'+(v.ovf?'<span class="ovf">1</span>':'&nbsp;')+'&nbsp;'+v.c+' <small>'+(v.ovf?'(overflow!)':'('+d(v.c)+')')+'</small></div></div>';
   }
-  if(t==='tl') return '<ul class="tl">'+v.items.map(function(x){return '<li><span class="d">'+x[0]+'</span><span class="t">'+mk(x[1])+'</span></li>'}).join('')+'</ul>';
+  if(t==='tl') return '<ul class="tl">'+v.items.map(function(x){return '<li><span class="d">'+mk(x[0])+'</span><span class="t">'+mk(x[1])+'</span></li>'}).join('')+'</ul>';
   if(t==='svg') return '<div class="svgv">'+SVG[v.v]+'</div>';
   if(t==='code'){
     var hl=v.hl||[];
