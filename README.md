@@ -60,11 +60,13 @@ The app contains the full topic map for every subject. Lessons are added subject
 | Subject | Spec | Topics | Lessons ready |
 |---|---|---|---|
 | 💻 Computer Science | 1CP2 | 6 | **36 / 36 ✅ complete** |
-| 🧬 Biology | 1BI0 (separate science) | 9 | 1 / 35 |
+| 🧬 Biology | 1BI0 (separate science) | 9 | **35 / 35 ✅ complete** |
 | ⚗️ Chemistry | 1CH0 (separate science) | 9 | 0 / 35 |
 | 🧲 Physics | 1PH0 (separate science) | 15 | 0 / 36 |
 | 🌍 Geography B | 1GB0 | 9 | 1 / 26 |
 | 📜 History | 1HI0 (Medicine & Western Front, Cold War, Elizabethan England, Weimar & Nazi Germany) | 5 | 1 / 17 |
+
+**Biology** covers all nine topics across Papers 1 and 2, with Higher-tier and Biology-only content labelled.
 
 **Computer Science** covers all of Paper 1 (computational thinking, data, computers, networks, issues and impact) and Paper 2 (Python programming). Every Python example's output has been checked by running it.
 
