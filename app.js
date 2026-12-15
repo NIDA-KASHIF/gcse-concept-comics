@@ -127,7 +127,7 @@ function visHTML(v){
   if(t==='emoji') return '<div class="emoji" aria-hidden="true">'+v.v+'</div>';
   if(t==='cards') return '<div class="cards">'+v.items.map(function(c){return '<div class="mini"><div class="i" aria-hidden="true">'+c[0]+'</div><b>'+mk(c[1])+'</b><span>'+mk(c[2])+'</span></div>'}).join('')+'</div>';
   if(t==='eq') return '<div><div class="eq">'+v.l.map(function(x){return '<span class="c">'+x+'</span>'}).join('<span>+</span>')+
-    '<span class="arr"><span>'+(v.over||'')+'</span><b>→</b></span>'+v.r.map(function(x){return '<span class="c">'+x+'</span>'}).join('<span>+</span>')+'</div>'+(v.sub?'<div class="eqsub">'+v.sub+'</div>':'')+'</div>';
+    '<span class="arr"><span>'+(v.over||'')+'</span><b>'+(v.arrow||'→')+'</b></span>'+v.r.map(function(x){return '<span class="c">'+x+'</span>'}).join('<span>+</span>')+'</div>'+(v.sub?'<div class="eqsub">'+v.sub+'</div>':'')+'</div>';
   if(t==='bin'){
     var cols=v.cols||[128,64,32,16,8,4,2,1], bits=v.bits.split(''), used=[];
     var h='<div><table class="bin" aria-label="Binary place values"><tr>'+cols.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr><tr>'+
