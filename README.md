@@ -63,10 +63,12 @@ The app contains the full topic map for every subject. Lessons are added subject
 | 🧬 Biology | 1BI0 (separate science) | 9 | **35 / 35 ✅ complete** |
 | ⚗️ Chemistry | 1CH0 (separate science) | 9 | **35 / 35 ✅ complete** |
 | 🧲 Physics | 1PH0 (separate science) | 15 | **36 / 36 ✅ complete** |
-| 🌍 Geography B | 1GB0 | 9 | 1 / 26 |
+| 🌍 Geography B | 1GB0 | 9 | **26 / 26 ✅ complete** |
 | 📜 History | 1HI0 (Medicine & Western Front, Cold War, Elizabethan England, Weimar & Nazi Germany) | 5 | 1 / 17 |
 
 **Biology**, **Chemistry** and **Physics** cover every topic across Papers 1 and 2, with Higher-tier content labelled. Every worked calculation has been re-checked.
+
+**Geography B** covers all nine topics across Papers 1–3. Case studies use widely taught examples (e.g. Typhoon Haiyan, Hurricane Katrina, Nepal and Chile earthquakes, India, Mumbai, London); schools may teach different ones.
 
 **Computer Science** covers all of Paper 1 (computational thinking, data, computers, networks, issues and impact) and Paper 2 (Python programming). Every Python example's output has been checked by running it.
 
