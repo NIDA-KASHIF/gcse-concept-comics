@@ -55,7 +55,7 @@ Lessons are plain data files in `data/`, so a subject specialist can add a new o
 
 ## Syllabus coverage
 
-The app contains the full topic map for every subject. Lessons are added subject by subject; any lesson not yet written shows as “Coming soon”.
+**All 185 lessons are complete**, with 369 quiz checkpoints and 747 key-term flashcards across six subjects.
 
 | Subject | Spec | Topics | Lessons ready |
 |---|---|---|---|
@@ -64,11 +64,13 @@ The app contains the full topic map for every subject. Lessons are added subject
 | ⚗️ Chemistry | 1CH0 (separate science) | 9 | **35 / 35 ✅ complete** |
 | 🧲 Physics | 1PH0 (separate science) | 15 | **36 / 36 ✅ complete** |
 | 🌍 Geography B | 1GB0 | 9 | **26 / 26 ✅ complete** |
-| 📜 History | 1HI0 (Medicine & Western Front, Cold War, Elizabethan England, Weimar & Nazi Germany) | 5 | 1 / 17 |
+| 📜 History | 1HI0 (Medicine & Western Front, Cold War, Elizabethan England, Weimar & Nazi Germany) | 5 | **17 / 17 ✅ complete** |
 
 **Biology**, **Chemistry** and **Physics** cover every topic across Papers 1 and 2, with Higher-tier content labelled. Every worked calculation has been re-checked.
 
 **Geography B** covers all nine topics across Papers 1–3. Case studies use widely taught examples (e.g. Typhoon Haiyan, Hurricane Katrina, Nepal and Chile earthquakes, India, Mumbai, London); schools may teach different ones.
+
+**History** covers the most commonly taught Edexcel options: Medicine in Britain with the Western Front (Paper 1), the Cold War and Early Elizabethan England (Paper 2), and Weimar and Nazi Germany (Paper 3).
 
 **Computer Science** covers all of Paper 1 (computational thinking, data, computers, networks, issues and impact) and Paper 2 (Python programming). Every Python example's output has been checked by running it.
 
